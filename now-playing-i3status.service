@@ -1,0 +1,14 @@
+[Unit]
+Description=Simple Now Playing D-Bus Interface
+After=network.target
+
+[Service]
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+User=dan
+Group=dan
+ExecStart=/usr/local/bin/now-playing-i3status
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
